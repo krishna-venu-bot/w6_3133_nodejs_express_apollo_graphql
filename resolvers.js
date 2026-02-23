@@ -29,15 +29,15 @@ let movies = [
 const resolvers = {
   Query: {
 
-    // ✅ Get all movies
+    // Get all movies
     getMovies: () => movies,
 
-    // ✅ Get movie by ID
+    // Get movie by ID
     getMovieById: (_, { id }) => {
       return movies.find(movie => movie.id === id);
     },
 
-    // ✅ Get movies by director name
+    // Get movies by director name
     getMoviesByDirector: (_, { director_name }) => {
       return movies.filter(movie =>
         movie.director_name.toLowerCase() === director_name.toLowerCase()
@@ -47,7 +47,7 @@ const resolvers = {
 
   Mutation: {
 
-    // ✅ Add new movie
+    // Add new movie
     addMovie: (_, args) => {
       const newMovie = {
         id: Date.now().toString(),
@@ -58,7 +58,7 @@ const resolvers = {
       return newMovie;
     },
 
-    // ✅ Update movie
+    // Update movie
     updateMovie: (_, { id, ...updates }) => {
       const movie = movies.find(m => m.id === id);
 
@@ -70,7 +70,7 @@ const resolvers = {
       return movie;
     },
 
-    // ✅ Delete movie
+    // Delete movie
     deleteMovie: (_, { id }) => {
       const index = movies.findIndex(m => m.id === id);
 
